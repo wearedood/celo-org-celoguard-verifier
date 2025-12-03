@@ -1,0 +1,5 @@
+{
+  "name": "CeloGuard Verifier",
+  "description": "A smart contract verification tool for the Celo blockchain. It analyzes source code for security vulnerabilities and Celo-specific compliance to generate a Trust Score.",
+  "requestFramePermissions": []
+}
