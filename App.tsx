@@ -14,9 +14,6 @@ function App() {
     setError(null);
 
     try {
-      // In a real production app, we would use an Env var, but for this contained demo structure,
-      // we rely on the process.env.API_KEY being injected by the build/runtime environment.
-      // If running locally, you must ensure your bundler (Vite/Webpack) injects this.
       const apiKey = process.env.API_KEY || ''; 
       
       if (!apiKey) {
@@ -40,24 +37,33 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f172a] text-slate-200 p-4 md:p-8">
-      {/* Background decoration */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-emerald-500/10 rounded-full blur-[100px]"></div>
-         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600/10 rounded-full blur-[100px]"></div>
+    <div className="min-h-screen bg-[#FCFF52] text-black p-4 md:p-8 flex flex-col">
+      {/* Decorative lines/grid similar to Celo poster style */}
+      <div className="fixed inset-0 pointer-events-none z-0 opacity-10" 
+           style={{
+             backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', 
+             backgroundSize: '40px 40px'
+           }}>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <header className="mb-12 text-center">
-          <div className="inline-flex items-center justify-center p-3 mb-4 rounded-full bg-slate-800 border border-slate-700 shadow-xl">
-            <span className="text-2xl mr-2">🛡️</span>
-            <h1 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-teal-300">
-              CeloGuard Verifier
-            </h1>
+      <div className="relative z-10 max-w-6xl mx-auto w-full flex-grow">
+        <header className="mb-16 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-black pb-6">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                  <div className="w-3 h-3 bg-[#FCFF52] rounded-full"></div>
+                </div>
+                <span className="font-mono text-xs uppercase tracking-widest font-bold">Smart Contract Audit</span>
+              </div>
+              <h1 className="text-5xl md:text-7xl font-serif font-medium leading-tight">
+                CeloGuard <span className="italic">Verifier</span>
+              </h1>
+            </div>
+            <p className="max-w-xs text-sm font-medium mt-4 md:mt-0 leading-relaxed">
+              Automated security auditing and compliance verification for the Celo ecosystem.
+            </p>
           </div>
-          <p className="text-slate-400 max-w-xl mx-auto">
-            Automated security auditing and compliance verification for Celo smart contracts.
-          </p>
         </header>
 
         <main>
@@ -65,28 +71,37 @@ function App() {
             <div className="animate-fade-in">
               <AuditInput onAnalyze={handleAnalyze} isLoading={false} />
               
-              <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                <div className="p-4 bg-slate-800/50 rounded-lg border border-slate-700/50">
-                  <div className="text-emerald-400 font-bold mb-2">Instant Analysis</div>
-                  <p className="text-sm text-slate-400">Powered by Gemini 2.5 Flash for rapid static code analysis.</p>
+              <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-black">
+                <div className="p-8 border-b md:border-b-0 md:border-r border-black hover:bg-white transition-colors">
+                  <div className="w-10 h-10 mb-4 bg-black text-[#FCFF52] rounded-full flex items-center justify-center text-xl">⚡</div>
+                  <h3 className="text-2xl font-serif mb-2">Instant Analysis</h3>
+                  <p className="text-sm opacity-80">Powered by Gemini 2.5 Flash for rapid static code analysis.</p>
                 </div>
-                <div className="p-4 bg-slate-800/50 rounded-lg border border-slate-700/50">
-                  <div className="text-emerald-400 font-bold mb-2">Celo Compliance</div>
-                  <p className="text-sm text-slate-400">Checks for Mento stablecoins and custom fee currencies.</p>
+                <div className="p-8 border-b md:border-b-0 md:border-r border-black hover:bg-white transition-colors">
+                  <div className="w-10 h-10 mb-4 bg-black text-[#FCFF52] rounded-full flex items-center justify-center text-xl">◎</div>
+                  <h3 className="text-2xl font-serif mb-2">Celo Compliant</h3>
+                  <p className="text-sm opacity-80">Checks for Mento stablecoins and custom fee currencies.</p>
                 </div>
-                <div className="p-4 bg-slate-800/50 rounded-lg border border-slate-700/50">
-                  <div className="text-emerald-400 font-bold mb-2">Trust Scoring</div>
-                  <p className="text-sm text-slate-400">Weighted security score to help users assess risk.</p>
+                <div className="p-8 hover:bg-white transition-colors">
+                  <div className="w-10 h-10 mb-4 bg-black text-[#FCFF52] rounded-full flex items-center justify-center text-xl">🛡</div>
+                  <h3 className="text-2xl font-serif mb-2">Trust Scoring</h3>
+                  <p className="text-sm opacity-80">Weighted security score to help users assess risk.</p>
                 </div>
               </div>
+              
+              {/* Decorative border bottom for grid */}
+              <div className="hidden md:block border-t border-black"></div>
             </div>
           )}
 
           {appState === AppState.ANALYZING && (
-             <div className="animate-pulse flex flex-col items-center justify-center py-20">
-               <div className="w-16 h-16 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mb-6"></div>
-               <h2 className="text-xl font-semibold text-white">Auditing Smart Contract...</h2>
-               <p className="text-slate-400 mt-2">Checking for Reentrancy, Access Control, and Celo Standards.</p>
+             <div className="flex flex-col items-center justify-center py-32">
+               <div className="relative w-24 h-24 mb-8">
+                 <div className="absolute inset-0 border-4 border-black/20 rounded-full"></div>
+                 <div className="absolute inset-0 border-4 border-black border-t-transparent rounded-full animate-spin"></div>
+               </div>
+               <h2 className="text-3xl font-serif font-medium">Auditing Smart Contract...</h2>
+               <p className="font-mono text-sm mt-4 uppercase tracking-wider">Please wait while we verify</p>
              </div>
           )}
 
@@ -95,24 +110,26 @@ function App() {
           )}
 
           {appState === AppState.ERROR && (
-            <div className="max-w-2xl mx-auto bg-rose-500/10 border border-rose-500/30 rounded-xl p-6 text-center">
-              <h2 className="text-xl font-bold text-rose-400 mb-2">Analysis Failed</h2>
-              <p className="text-slate-300 mb-6">{error}</p>
+            <div className="max-w-2xl mx-auto bg-white border border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-center">
+              <h2 className="text-3xl font-serif font-medium mb-4 text-rose-600">Analysis Failed</h2>
+              <p className="mb-8 font-mono text-sm">{error}</p>
               <button 
                 onClick={reset}
-                className="px-6 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-white transition-colors"
+                className="px-8 py-3 bg-black text-white rounded-full font-bold hover:scale-105 transition-transform"
               >
                 Try Again
               </button>
             </div>
           )}
         </main>
-
-        <footer className="mt-20 text-center text-xs text-slate-500 pb-8">
-          <p>Powered by Celo & Dood</p>
-          <p className="mt-1 opacity-50">Disclaimer: This tool uses AI for static analysis and does not replace a professional manual audit.</p>
-        </footer>
       </div>
+
+      <footer className="mt-auto pt-20 pb-8 text-center border-t border-black/10">
+        <p className="font-serif italic text-lg mb-2">Powered by Celo & Dood</p>
+        <p className="text-xs opacity-50 uppercase tracking-widest">
+          Disclaimer: AI Static Analysis • Not a professional audit
+        </p>
+      </footer>
     </div>
   );
 }
